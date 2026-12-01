@@ -1,8 +1,40 @@
+﻿#include <stdio.h>
+
+#define V 5
+
+/*
+    10. Hafta Odev - BFS ve DFS
+
+    Sehirler:
+    A: Istanbul
+    B: Ankara
+    C: Izmir
+    D: Bursa
+    E: Antalya
+
+    Baglantilar (yonsüz):
+    A-B, A-D, B-C, B-E, D-E
+
+    Graf:
+        C
+        |
+    A--B
+    |  |
+    D--E
+
+    Baslangic sehri: A (Istanbul)
+*/
+
+char sehirler[V] = { 'A', 'B', 'C', 'D', 'E' };
+
+/* Komşuluk matrisi: 1 varsa iki sehir arasinda baglanti vardir. */
+int graf[V][V] = {
+    /* A  B  C  D  E */
     {  0, 1, 0, 1, 0 }, /* A */
-    { 1, 0, 1, 0, 1 }, /* B */
-    { 0, 1, 0, 0, 0 }, /* C */
-    { 1, 0, 0, 0, 1 }, /* D */
-    { 0, 1, 0, 1, 0 }  /* E */
+    {  1, 0, 1, 0, 1 }, /* B */
+    {  0, 1, 0, 0, 0 }, /* C */
+    {  1, 0, 0, 0, 1 }, /* D */
+    {  0, 1, 0, 1, 0 }  /* E */
 };
 
 void BFS(int baslangic)
