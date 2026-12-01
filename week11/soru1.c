@@ -1,52 +1,57 @@
+
 #include <stdio.h>
 
-#define N1 6
-#define N2 6
-#define INF 999999
+#define N 6
 
-/* =========================================================
-   SORU 1 - BIPARTITE GRAPH
-   Dugumler: 1, 2, 3, 4, 5, 6
-   Kenarlar: (1,2), (1,4), (2,3), (3,4), (3,6), (4,5), (5,6)
-   ========================================================= */
-
-void addEdge(int g[N1][N1], int u, int v)
+void addEdge(int g[N][N], int u, int v)
 {
     g[u - 1][v - 1] = 1;
     g[v - 1][u - 1] = 1;
 }
 
-void printDegrees(int g[N1][N1])
+void printMatrix(int g[N][N])
 {
-    int totalDegree = 0, maxDegree = 0;
+    printf("\nKomþuluk Matrisi:\n");
 
-    printf("Dugum dereceleri:\n");
-    for (int i = 0; i < N1; i++)
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < N; j++)
+            printf("%d ", g[i][j]);
+
+        printf("\n");
+    }
+}
+
+void printDegrees(int g[N][N])
+{
+    int totalDegree = 0;
+
+    printf("\nDugum Dereceleri:\n");
+
+    for (int i = 0; i < N; i++)
     {
         int degree = 0;
-        for (int j = 0; j < N1; j++)
+
+        for (int j = 0; j < N; j++)
             degree += g[i][j];
 
         printf("%d. dugum: %d\n", i + 1, degree);
         totalDegree += degree;
-        if (degree > maxDegree)
-            maxDegree = degree;
     }
 
-    printf("Grafin toplam derece degeri: %d\n", totalDegree);
-    printf("En buyuk dugum derecesi: %d\n", maxDegree);
+    printf("Grafin genel derece toplami: %d\n", totalDegree);
 }
 
-int isBipartite(int g[N1][N1], int showColors)
+int isBipartite(int g[N][N])
 {
-    int color[N1];
-    int queue[N1];
+    int color[N];
+    int queue[N];
 
-    for (int i = 0; i < N1; i++)
+    for (int i = 0; i < N; i++)
         color[i] = -1;
 
-    /* Baslangic dugumu 1, renk/parite 0 */
     int front = 0, rear = 0;
+
     color[0] = 0;
     queue[rear++] = 0;
 
@@ -54,7 +59,7 @@ int isBipartite(int g[N1][N1], int showColors)
     {
         int u = queue[front++];
 
-        for (int v = 0; v < N1; v++)
+        for (int v = 0; v < N; v++)
         {
             if (g[u][v])
             {
@@ -65,27 +70,23 @@ int isBipartite(int g[N1][N1], int showColors)
                 }
                 else if (color[v] == color[u])
                 {
-                    if (showColors)
-                        printf("Ayni renkte komsu dugum bulundu: %d ve %d\n", u + 1, v + 1);
                     return 0;
                 }
             }
         }
     }
 
-    if (showColors)
-    {
-        printf("Dugum renkleri (0 ve 1):\n");
-        for (int i = 0; i < N1; i++)
-            printf("%d. dugum: %d\n", i + 1, color[i]);
-    }
+    printf("\nDugum Renkleri:\n");
+
+    for (int i = 0; i < N; i++)
+        printf("%d. dugum: %d\n", i + 1, color[i]);
 
     return 1;
 }
 
-void question1(void)
+int main(void)
 {
-    int g[N1][N1] = { 0 };
+    int g[N][N] = { 0 };
 
     addEdge(g, 1, 2);
     addEdge(g, 1, 4);
@@ -94,3 +95,27 @@ void question1(void)
     addEdge(g, 3, 6);
     addEdge(g, 4, 5);
     addEdge(g, 5, 6);
+
+    printf("ILK GRAF\n");
+
+    printMatrix(g);
+    printDegrees(g);
+
+    if (isBipartite(g))
+        printf("\nGraf iki parcalidir (Bipartite).\n");
+    else
+        printf("\nGraf iki parcalý degildir.\n");
+
+    printf("\n(2,4) KENARI EKLENIYOR...\n");
+
+    addEdge(g, 2, 4);
+
+    printMatrix(g);
+
+    if (isBipartite(g))
+        printf("\nYeni graf iki parcalidir.\n");
+    else
+        printf("\nYeni graf iki parcalý degildir (Bipartite degil).\n");
+
+    return 0;
+}
